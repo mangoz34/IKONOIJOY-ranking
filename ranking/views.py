@@ -139,7 +139,7 @@ def choose_song(request):
             tmp_ses = []
             tmp_full_list = []
             result_list = []
-            if request.session.get('song_count') > 55:
+            if request.session.get('song_count') > 65:
                 k = 10
             else:
                 k = 12
