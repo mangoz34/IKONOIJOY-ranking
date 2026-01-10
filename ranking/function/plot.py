@@ -10,7 +10,7 @@ font_path = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
 
 def group_info_process(song_count, oshi):
     match song_count:
-        case 17:
+        case 20:
             return 2, "nearly_equal_joy_back.png", oshi[2]
         case 56:
             return 1, "not_equal_me_back.png", oshi[1]
