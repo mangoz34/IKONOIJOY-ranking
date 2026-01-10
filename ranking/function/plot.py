@@ -37,13 +37,13 @@ def plot_rank(song_list, count, oshi):
     # 紀錄預設位置
     love_position_x = 776
     love_position_y = 740
-    love_footer = 110, 3800
+    # love_footer = 110, 3800
     me_position_x = 776
     me_position_y = 580
-    me_footer = 110, 4254
+    # me_footer = 110, 4254
     joy_position_x = 776
     joy_position_y = 580
-    joy_footer = 110, 4254
+    # joy_footer = 110, 4254
     max_text_width = 1250
 
     group_info, img_info, oshi_name = group_info_process(count, oshi)
