@@ -12,9 +12,9 @@ def group_info_process(song_count, oshi):
     match song_count:
         case 17:
             return 2, "nearly_equal_joy_back.png", oshi[2]
-        case 53:
+        case 56:
             return 1, "not_equal_me_back.png", oshi[1]
-        case 74:
+        case 77:
             return 0, "equal_love_back.png", oshi[0]
         case _:
             return 3, "ikonoijoy_back.png", f'\n{oshi[0]}\n{oshi[1]}\n{oshi[2]}'
