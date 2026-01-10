@@ -77,6 +77,9 @@ hanamichi = song.Song('君だけの花道', 'h64hb_ObCPM', 0)
 hanadayori = song.Song('おかえり、花便り', '3qUaLsDj__M', 0)
 takaramonogreen = song.Song('宝物はグリーン', "mxKcIpKgwP0", 0)
 naishoubanashi = song.Song('内緒バナシ', '1Cy9oaBAxns', 0)
+lovesongosowareru = song.Song('ラブソングに襲われる', '_cf4UTe1qrY', 0)
+mesoforte = song.Song('木漏れ日メゾフォルテ', '4xBmuiQNGdc', 0)
+queens = song.Song('Queens', 'Pyts1pc0u1A', 0)
 
 # ≠ME
 notequalme = song.Song('≠ME', 'wsKSUGDKRpQ', 1)
@@ -132,6 +135,9 @@ mobunoterera = song.Song('モブノデレラ', 'PlYXXoMPWjs', 1)
 kamisama = song.Song('神様の言うとーり！', 'WlhY2wpknuc', 1)
 caferakuen = song.Song('カフェ樂園', 'vA5O8Pq9j44', 1)
 kimiwomikaketa = song.Song('君を見かけた', 'bGsPosN4oHQ', 1)
+hanbunchirstmas = song.Song('はんぶんこクリスマス', 'YejZlOz-hm0', 1)
+kyunkawajinsei = song.Song('きゅんかわ人生', 'L8AQC1Gk4-M', 1)
+haitatekifighter = song.Song('排他的ファイター', 'aXp14lrdymc', 1)
 
 # ≒JOY
 nearlyequaljoy = song.Song('≒JOY', '2nOHrLolG08', 2)
@@ -167,7 +173,7 @@ equallove_song = [
     shirann, heroin, beselfish, sukitte, mahotsukai, mayonaka, trigger, junkies, loveccreate, kiaratiara,
     natsumatope, dakaratote, heroinnz, raburoke, lastnote, drivedate, catastrophy, dokosuki, noronoro,
     darebare, thirdbut, zettaiidolyamenaide, sunaori, umilemontea, tokubechu, koibitoijou, choutokkyu,
-    hanamichi, hanadayori, takaramonogreen, naishoubanashi
+    hanamichi, hanadayori, takaramonogreen, naishoubanashi, queens, mesoforte, lovesongosowareru
 ]
 
 notequalme_song = [
@@ -178,7 +184,8 @@ notequalme_song = [
     momoriotabling, pionisu, ultrararekiss, tennshiwadokoe, konomamamomentary, marshmallow,
     twoamrocknroll, omowaseburiko, floorkiller, gekkabijin, dateato, anticonfiture, hatsukoicomeback,
     herointoookami, symphony, marcato, datemae, harunokoibito, lastdancelastchance, natsugakida,
-    gomennemajide, lovesong, mobunoterera, kamisama, caferakuen, kimiwomikaketa
+    gomennemajide, lovesong, mobunoterera, kamisama, caferakuen, kimiwomikaketa, haitatekifighter,
+    kyunkawajinsei, hanbunchirstmas
 ]
 
 nearlyequaljoy_song = [
@@ -203,7 +210,9 @@ ikonoi_song = [
     hanikamishort, momoriotabling, pionisu, ultrararekiss, tennshiwadokoe, konomamamomentary, marshmallow,
     twoamrocknroll, omowaseburiko, floorkiller, gekkabijin, dateato, anticonfiture, hatsukoicomeback,
     herointoookami, symphony, marcato, datemae, harunokoibito, lastdancelastchance, natsugakida,
-    gomennemajide, lovesong, mobunoterera, kamisama, caferakuen, kimiwomikaketa, tsugiai, naishoubanashi]
+    gomennemajide, lovesong, mobunoterera, kamisama, caferakuen, kimiwomikaketa, tsugiai, naishoubanashi,
+    haitatekifighter, kyunkawajinsei, hanbunchirstmas, queens, mesoforte, lovesongosowareru
+]
 
 ikonoijoy_song = [
     equallove, kiokuwadokokade, start, bokukuri, ikorabunuma, todoiteloveyou, teokure, bukatsuchu,
@@ -224,7 +233,9 @@ ikonoijoy_song = [
     gomennemajide, lovesong, mobunoterera, kamisama, caferakuen, nearlyequaljoy, warattefuragiru,
     lonelylion, sweetsixteen, kyomokimi, oosorabyutto, sonosaki, kittoaoi, mumoujinn, gymdisco,
     yumemiruidol, nevergiveup, hatsukoiciderella, peachteapeachpie, dadadadate, tsugiai, tripledate, 
-    koiwoshiteru, tsukiman, kimiwomikaketa, naishoubanashi]
+    koiwoshiteru, tsukiman, kimiwomikaketa, naishoubanashi, haitatekifighter, kyunkawajinsei, hanbunchirstmas,
+    queens, mesoforte, lovesongosowareru
+]
 
 ikojoy_song = [
     equallove, kiokuwadokokade, start, bokukuri, ikorabunuma, todoiteloveyou, teokure, bukatsuchu,
@@ -237,7 +248,9 @@ ikojoy_song = [
     darebare, thirdbut, zettaiidolyamenaide, sunaori, umilemontea, tokubechu, koibitoijou, choutokkyu,
     hanamichi, hanadayori, takaramonogreen, nearlyequaljoy, warattefuragiru,lonelylion, sweetsixteen,
     kyomokimi, oosorabyutto, sonosaki, kittoaoi, mumoujinn, gymdisco, yumemiruidol, nevergiveup,
-    hatsukoiciderella, peachteapeachpie, dadadadate, tripledate, koiwoshiteru, tsukiman, naishoubanashi]
+    hatsukoiciderella, peachteapeachpie, dadadadate, tripledate, koiwoshiteru, tsukiman, naishoubanashi,
+    queens, mesoforte, lovesongosowareru
+]
 
 noijoy_song = [
     notequalme, kiminootodatannda, kimitobokunouta, kuhakunohana,
@@ -250,15 +263,15 @@ noijoy_song = [
     gomennemajide, lovesong, mobunoterera, kamisama, caferakuen, nearlyequaljoy, warattefuragiru,
     lonelylion, sweetsixteen, kyomokimi, oosorabyutto, sonosaki, kittoaoi, mumoujinn, gymdisco,
     yumemiruidol, nevergiveup, hatsukoiciderella, peachteapeachpie, dadadadate, kimiwomikaketa, tripledate,
-    koiwoshiteru, tsukiman]
+    koiwoshiteru, tsukiman, haitatekifighter, kyunkawajinsei, hanbunchirstmas]
 
-equal_total = 74
-not_equal_me_total = 53
+equal_total = 77
+not_equal_me_total = 56
 nearly_equal_joy_total = 17
-ikonoi_total = 127
-ikonoijoy_total = 144
-ikojoy_total = 91
-noijoy_total = 70
+ikonoi_total = 133
+ikonoijoy_total = 150
+ikojoy_total = 94
+noijoy_total = 73
 
 """
 song_list definition:
