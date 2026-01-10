@@ -52,6 +52,7 @@ def plot_rank(song_list, count, oshi):
     draw = ImageDraw.Draw(img)
     font = ImageFont.truetype(font_path, size=100)
 
+    '''
     match group_info:
         case 0:
             position_x, position_y, position_f, footer = love_position_x, love_position_y, love_footer, f'生徒会長：{oshi_name}'
@@ -61,6 +62,7 @@ def plot_rank(song_list, count, oshi):
             position_x, position_y, position_f, footer = joy_position_x, joy_position_y, joy_footer, f'委員長：{oshi_name}'
         case _:
             position_x, position_y, position_f, footer = love_position_x, love_position_y, love_footer, f'代表：{oshi_name}'
+    '''
 
     for i in song_list:
         for size in [100, 90, 80, 50]:
