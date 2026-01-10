@@ -23,7 +23,7 @@ from ranking.views import (index, start_ranking, rank, choose_song, result, see_
                            oshi_statistics_view, record, bookmark, make_bookmark)
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('logtoadminsite/', admin.site.urls),
     path('', index),
     path('home', index),
     path('start_ranking', start_ranking, name='start_ranking'),

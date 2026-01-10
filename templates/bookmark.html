@@ -4,7 +4,10 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="referrer" content="strict-origin-when-cross-origin" />
-        {% load static %}
+        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="Expires" content="0">
+	{% load static %}
         <link REL="SHORTCUT ICON" HREF="{% static "images/favicon.png" %}">
         <title>#私のイコノイジョイベスト選手権</title>
         <style>
@@ -163,6 +166,23 @@
                 display: none;
             }
 
+	    .dropdown-options.show {
+		    display: block;
+	    }
+
+	    .option-item {
+		    padding: 10px 15px;
+		    cursor: pointer;
+		    border-bottom: 1px solid #f0f0f0;
+	    }
+
+	    .option-item:last-child {
+		    border-bottom: none;
+	    }
+	    .option-item:hover {
+		    background-color: #f5f5f5;
+	    }
+
 
             .next-button {
                 background: linear-gradient(135deg, #FFABBD, #BEE7E5, #F5E9A8);;
@@ -257,7 +277,6 @@
                 }
             }
         </style>
-        <script src="https://www.youtube.com/iframe_api"></script>
         {% csrf_token %}
     </head>
     <body>
@@ -298,15 +317,21 @@
 
         <script>
             let player;
-            let songOptions = [];
             let selectedSongName = null;
             let currentSelection = {{ current_selection }};
             const totalSelections = {{ total_selections }};
             const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
 
-            const initialSongs = JSON.parse('{{ song_json|escapejs }}');
+            const songOptions = JSON.parse('{{ song_json|escapejs }}');
+	    let errorcode = 0;
 
             function onYouTubeIframeAPIReady() {
+		const target = document.getElementById('player');
+		if (!target) {
+    			console.warn("player element not found!");
+			errorcode = 1;
+		}
+		setTimeout(() => {
                 player = new YT.Player('player', {
                     height: '100%',
                     width: '100%',
@@ -319,7 +344,7 @@
                         'origin': window.location.origin
                     }
                 });
-                songOptions = initialSongs;
+		}, 200);
             }
 
             function saveSelection(songName) {
@@ -436,5 +461,6 @@
 
             });
         </script>
+	<script src="https://www.youtube.com/iframe_api"></script>
     </body>
 </html>

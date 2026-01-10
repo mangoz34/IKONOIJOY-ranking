@@ -10,11 +10,11 @@ font_path = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
 
 def group_info_process(song_count, oshi):
     match song_count:
-        case 15:
+        case 17:
             return 2, "nearly_equal_joy_back.png", oshi[2]
-        case 51:
+        case 53:
             return 1, "not_equal_me_back.png", oshi[1]
-        case 72:
+        case 74:
             return 0, "equal_love_back.png", oshi[0]
         case _:
             return 3, "ikonoijoy_back.png", f'\n{oshi[0]}\n{oshi[1]}\n{oshi[2]}'
@@ -70,6 +70,8 @@ def plot_rank(song_list, count, oshi):
                 break  # 找到適合的字體寬度
 
         text = i
+        if '≒' in text:
+            font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', size=size)
         draw.text(get_text_position(i, position_x, position_y, font), text, font=font, fill=(0, 0, 0))
         position_y += 320
 

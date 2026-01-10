@@ -6,7 +6,7 @@
         <title>#私のイコノイジョイベスト選手権</title>
         {% load static %}
         <link REL="SHORTCUT ICON" HREF="{% static "images/favicon.png" %}">
-        <style>
+	<style>
             * {
                 margin: 0;
                 padding: 0;
@@ -20,7 +20,6 @@
                 user-select: none;
             }
 
-            /* 頂部的選項欄及標題 */
             .top-bar {
                 background: white;
                 height: 60px;
@@ -141,7 +140,6 @@
                 font-weight: bold;
             }
 
-            /* 中間的色卡 */
             .card-container {
                 width: 100%;
                 padding: 20px;
@@ -185,7 +183,6 @@
                 display: block;
             }
 
-            /* 開始選項模態框 */
             .song-settings {
                 padding: 20px;
             }
@@ -213,7 +210,6 @@
                 height: 20px;
             }
 
-            /* 為checkbox添加錯誤樣式和震動動畫 */
             @keyframes shake {
                 0%, 100% { transform: translateX(0); }
                 10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
@@ -279,7 +275,6 @@
                 background-color: rgba(255, 171, 189, 0.3);
             }
 
-            /* ≠ME 的 select 樣式 */
             .me-select select {
                 background-color: rgba(190, 231, 229, 0.2);
                 border-color: #BEE7E5;
@@ -289,7 +284,6 @@
                 background-color: rgba(190, 231, 229, 0.3);
             }
 
-            /* ≒JOY 的 select 樣式 */
             .joy-select select {
                 background-color: rgba(245, 233, 168, 0.2);
                 border-color: #F5E9A8;
@@ -299,7 +293,6 @@
                 background-color: rgba(245, 233, 168, 0.3);
             }
 
-            /* 下拉選項的樣式 */
             .select-group select option {
                 background-color: white;
             }
@@ -325,7 +318,6 @@
                 background-color: #555;
             }
 
-            /* link 模態框 */
             .modal {
                 display: none;
                 position: fixed;
@@ -398,7 +390,6 @@
                 text-align: center;
             }
 
-            /* 關閉按鈕 */
             .close {
                 position: absolute;
                 right: 10px;
@@ -419,14 +410,12 @@
                 transform: rotate(180deg);
             }
 
-            /* 模態框文字內容 */
             .modal-text {
                 margin-top: 10px;
                 font-size: 24px;
                 line-height: 1.6;
             }
 
-            /* 當模態框顯示時的樣式 */
             .modal.show {
                 display: flex;
             }
@@ -443,7 +432,6 @@
             }
 
 
-            /* 桌面版樣式 */
             @media (min-width: 768px) {
                 .card-container {
                     flex-direction: row;
@@ -502,6 +490,19 @@
         </style>
     </head>
     <body>
+                <!--
+             ====     ====                       _       ____  __      __ ______
+           ======== ========                    | |     / __ \ \ \    / /|  ____|
+          ===================      ========     | |    | |  | | \ \  / / | |__
+         =====================                  | |    | |  | |  \ \/ /  |  __|
+         =====================     ========     | |____| |__| |   \  /   | |____
+          ===================                   |______|\____/     \/    |______|
+           =================
+             =============                       
+               =========                         Produced by Rino Sashihara
+                 =====
+                   =
+                -->
         {% load static %}
         <div class="top-bar">
             <div class="menu-button">
@@ -518,7 +519,7 @@
                 <li data-section="link" data-zh="相關連結" data-ja="サイトリンク">相關連結</li>
             </ul>
             <div class="modal-footer">
-                The image content on this site belongs to<br/><a href="https://www.yoani.co.jp/" target="_blank">代々木アニメーション学院</a>
+                The media content on this site belongs to<br/><a href="https://www.yoani.co.jp/" target="_blank">代々木アニメーション学院</a>
             </div>
         </div>
 
@@ -728,7 +729,7 @@
                         <a href="https://www.youtube.com/@nearlyequaljoy5843" class="link-item yellow" target="_blank">≒JOY Official<br>YouTube Channel</a>
                     </div>
                     <div class="modal-footer">
-                        The image content on this site belongs to<br/><a href="https://www.yoani.co.jp/" target="_blank">代々木アニメーション学院</a>
+                        The media content on this site belongs to<br/><a href="https://www.yoani.co.jp/" target="_blank">代々木アニメーション学院</a>
                     </div>
             </div>
         </div>
@@ -744,24 +745,22 @@
             const closeBtn = document.querySelector('.close');
             const closeBtns = document.querySelectorAll('.close');
             const translateElements = document.querySelectorAll('[data-ja][data-zh]');
-            let currentLanguage = 'zh'; // 預設為中文
+            let currentLanguage = 'zh';
             let isMenuOpen = false;
 
-            // 選單按鈕
             menuButton.addEventListener('click', () => {
                 isMenuOpen = !isMenuOpen;
                 menuButton.classList.toggle('active');
                 menuContent.classList.toggle('active');
             });
 
-            // 為每個選單項添加點擊事件
             menuItems.forEach(item => {
                 item.addEventListener('click', () => {
                     //menuItems.forEach(i => i.classList.remove('active'));
                     const section = item.getAttribute('data-section');
 
                     if (section === 'link') {
-                        linkModal.classList.add('show'); // 顯示模態框
+                        linkModal.classList.add('show');
                         isMenuOpen = false;
                         menuButton.classList.remove('active');
                         menuContent.classList.remove('active');
@@ -785,7 +784,6 @@
                         menuContent.classList.remove('active');
                     }
                     else {
-                        // 關閉選單
                         isMenuOpen = false;
                         menuButton.classList.remove('active');
                         menuContent.classList.remove('active');
@@ -794,7 +792,6 @@
                 });
             });
 
-            // 點擊模態框外部區域關閉模態框
             modals.forEach(modal => {
                 modal.addEventListener('click', (event) => {
                     if (event.target === modal) {
@@ -803,7 +800,6 @@
                 });
             });
 
-            // 點擊關閉按鈕關閉模態框
             closeBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
                     modals.forEach(modal => {
@@ -812,7 +808,6 @@
                 });
             });
 
-            // 點擊選單外部時關閉選單
             document.addEventListener('click', (event) => {
                 if (isMenuOpen && !menuButton.contains(event.target) && !menuContent.contains(event.target)) {
                     isMenuOpen = false;
@@ -821,19 +816,14 @@
                 }
             });
 
-            // 添加表單提交的處理
             const songForm = document.getElementById('songForm');
 
             songForm.addEventListener('submit', async function(e) {
-                // 阻止默認提交行為
                 e.preventDefault();
 
-                // 獲取所有勾選的組合
                 const checkedGroups = Array.from(document.querySelectorAll('input[name="groups"]:checked'));
                 const groupsValue = checkedGroups.reduce((sum, checkbox) => sum + parseInt(checkbox.value), 0);
-                console.log('選中的組合值總和:', groupsValue);
 
-                // 如果沒有選擇任何組合，顯示錯誤樣式和震動效果
                 if (groupsValue === 0 || groupsValue > 111) {
 
                     const checkboxGroup = document.querySelector('.checkbox-group');
@@ -851,12 +841,10 @@
 
                 document.getElementById('list_ref').value = groupsValue;
 
-                // 獲取 CSRF 令牌
                 const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
 
                 const formData = new FormData(songForm);
 
-                // 發送 AJAX 請求
                 fetch(songForm.action, {
                     method: 'POST',
                     body: formData,
@@ -872,32 +860,27 @@
                                 window.location.href = response.url;
                                 return;
                             } else {
-                                // 處理非重定向回應
                                 return response.text().then(text => {
                                     console.log('回應內容:', text);
                                 });
                             }
                         }
                         else {
-                            console.error('請求失敗:', response.status, response.statusText);
-                            alert('發生錯誤，請稍後再試3');
+                            console.error('請求失敗3:', response.status, response.statusText);
                         }
                     })
                     .catch(error => {
-                        console.error('錯誤:', error);
-                        alert('發生錯誤，請稍後再試4');
+                        console.error('錯誤4:', error);
                     });
             })
 
             const makeForm = document.getElementById('makeForm');
 
             makeForm.addEventListener('submit', async function(e) {
-                // 獲取 CSRF 令牌
                 const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
 
                 const formData = new FormData(makeForm);
 
-                // 發送 AJAX 請求
                 fetch(makeForm.action, {
                     method: 'POST',
                     body: formData,
@@ -910,34 +893,27 @@
                     .then(response => {
                         if (response.ok) {
                             if (response.redirected) {
-                                // 重定向到新的 URL
                                 window.location.href = response.url;
                                 return;
                             } else {
-                                // 處理非重定向回應
                                 return response.text().then(text => {
                                     console.log('回應內容:', text);
-                                    // 這裡可以處理回應，例如更新頁面內容
                                 });
                             }
                         }
                         else {
-                            console.error('請求失敗:', response.status, response.statusText);
-                            alert('發生錯誤，請稍後再試1');
+                            console.error('請求失敗1:', response.status, response.statusText);
                         }
                     })
                     .catch(error => {
-                        console.error('錯誤:', error);
-                        alert('發生錯誤，請稍後再試2');
+                        console.error('錯誤2:', error);
                     });
             })
 
             document.addEventListener('click', function () {
-                // 取得checkbox相關元素
                 const checkboxGroup = document.querySelector('.checkbox-group');
                 const checkboxItems = document.querySelectorAll('.checkbox-item');
 
-                // 如果當前有錯誤樣式，則移除它們
                 if (checkboxItems[0].classList.contains('error')) {
                     checkboxGroup.classList.remove('shake');
                     checkboxItems.forEach(item => item.classList.remove('error'));

@@ -77,10 +77,9 @@
                 justify-content: center;
                 padding: 20px;
                 background-color: #f5f5f5;
-                margin-top: 60px; /* 為頂部 bar 留出空間 */
+                margin-top: 60px;
             }
 
-            /* 手機版布局 */
             .main-content {
                 width: 100%;
                 max-width: 1200px;
@@ -142,26 +141,25 @@
                 }
             }
 
-            /* 桌面版布局 */
             @media (min-width: 768px) {
                 .main-content {
                     flex-direction: row;
                     gap: 20px;
-                    width: 95%; /* 增加內容寬度，減少兩側留白 */
-                    max-width: 1600px; /* 增加最大寬度 */
-                    justify-content: center; /* 確保內容居中 */
+                    width: 95%;
+                    max-width: 1600px;
+                    justify-content: center;
                 }
 
                 .player-container {
                     width: calc(50% - 10px);
-                    max-width: 780px; /* 增加最大寬度 */
+                    max-width: 780px;
                 }
 
                 .song-info {
                     height: 50px;
-                    font-size: 20px; /* 增加字體大小 */
-                    font-weight: bold; /* 加粗文字 */
-                    border-radius: 6px; /* 稍微增加圓角 */
+                    font-size: 20px;
+                    font-weight: bold;
+                    border-radius: 6px;
                 }
 
                 .song-info:hover {
@@ -174,19 +172,17 @@
                 }
             }
         </style>
-        <script src="https://www.youtube.com/iframe_api"></script>
     </head>
     <body>
         <div class="top-bar">
             <div class="menu-button">
-                <img src="../ranking/files/src/ikonoijoy_logo.png" alt="menu">
+		    <img src="{% static 'images/ikonoijoy_logo.png' %}" alt="menu">
             </div>
             <h1 class="top-header">#私のイコノイジョイベスト選手権</h1>
         </div>
 
         <div class="content-container">
             <div class="main-content">
-                <!-- 左側播放器 -->
                 <div class="player-container first">
                     <div class="song-info top-info" id="song1-button"></div>
                     <div class="player-section">
@@ -194,7 +190,6 @@
                     </div>
                 </div>
 
-                <!-- 右側播放器 -->
                 <div class="player-container second">
                     <div class="song-info bottom-info" id="song2-button"></div>
                     <div class="player-section">
@@ -205,13 +200,11 @@
         </div>
 
         <script>
-            /// 初始化YouTube播放器
             let player1, player2;
             let initialDataLoaded = false;
             let isDirecting = false;
 
             function onYouTubeIframeAPIReady() {
-                // 初始化第一個播放器
                 player1 = new YT.Player('player1', {
                     height: '100%',
                     width: '100%',
@@ -226,7 +219,6 @@
                     }
                 });
 
-                // 初始化第二個播放器
                 player2 = new YT.Player('player2', {
                     height: '100%',
                     width: '100%',
@@ -241,18 +233,15 @@
                     }
                 });
 
-                // 設置初始按鈕文字
                 document.getElementById('song1-button').textContent = '{{ song1|default:"Loading..." }}';
                 document.getElementById('song2-button').textContent = '{{ song2|default:"Loading..." }}';
 
-                // 設置初始顏色
                 const song1Color = '{{ song1_color|default:"0" }}';
                 const song2Color = '{{ song2_color|default:"0" }}';
                 document.querySelector('.top-info').style.backgroundColor = getColorFromCode(song1Color);
                 document.querySelector('.bottom-info').style.backgroundColor = getColorFromCode(song2Color);
             }
 
-            // 獲取顏色的函數 - 保持不變
             function getColorFromCode(code) {
                 switch(parseInt(code)) {
                     case 0:
@@ -281,7 +270,6 @@
                 return cookieValue;
             }
 
-            // 修改選擇歌曲的函數
             function chooseSong(choice) {
                 if(isDirecting) {
                     return
@@ -305,11 +293,9 @@
                         isDirecting = true;
                         window.location.href = "/result";
                     } else {
-                        // 更新兩首歌的名稱和顏色
                         document.getElementById("song1-button").textContent = data.song1;
                         document.getElementById("song2-button").textContent = data.song2;
 
-                        // 安全地調用播放器函數
                         if (player1 && typeof player1.cueVideoById === 'function') {
                             player1.cueVideoById(data.song1_youtube_id);
                         }
@@ -318,7 +304,6 @@
                             player2.cueVideoById(data.song2_youtube_id);
                         }
 
-                        // 更新顏色
                         document.querySelector('.top-info').style.backgroundColor = getColorFromCode(data.song1_color);
                         document.querySelector('.bottom-info').style.backgroundColor = getColorFromCode(data.song2_color);
                     }
@@ -330,7 +315,6 @@
                 });
             }
 
-            // 確保DOM完全加載後才設置事件監聽器
             document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('song1-button').addEventListener('click', function() {
                     chooseSong(true);
@@ -342,5 +326,6 @@
             });
 
         </script>
+	<script src="https://www.youtube.com/iframe_api"></script>
     </body>
 </html>

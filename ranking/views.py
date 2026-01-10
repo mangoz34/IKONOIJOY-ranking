@@ -310,19 +310,19 @@ def make_bookmark(request):
             background = request.POST.get('background', '0')
             match background:
                 case '100':
-                    request.session['song_count'] = 15
+                    request.session['song_count'] = sg.nearly_equal_joy_total
                     ref_list = sg.nearlyequaljoy_song
                     total_sel = 12
                 case '10':
-                    request.session['song_count'] = 51
+                    request.session['song_count'] = sg.not_equal_me_total
                     ref_list = sg.notequalme_song
                     total_sel = 12
                 case '1':
-                    request.session['song_count'] = 72
+                    request.session['song_count'] = sg.equal_total
                     ref_list = sg.equallove_song
                     total_sel = 10
                 case _:
-                    request.session['song_count'] = 73
+                    request.session['song_count'] = sg.ikonoijoy_total
                     ref_list = sg.ikonoijoy_song
                     total_sel = 10
 

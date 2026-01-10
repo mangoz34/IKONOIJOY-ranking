@@ -1,3 +1,13 @@
 # created by virtualenv automatically
 db.sqlite3
-
+.idea
+lib
+logs
+bin
+requirements.txt
+manage.py
+pyenv.cfg
+.DS_Store
+.env
+guricorn.log
+nohup.out

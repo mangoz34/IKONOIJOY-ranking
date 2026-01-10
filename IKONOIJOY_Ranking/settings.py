@@ -32,6 +32,10 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = True
+CSRF_TRUSTED_ORIGINS = ['https://my-ikonoijoy.fun']
+
 ROOT_URLCONF = 'IKONOIJOY_Ranking.urls'
 
 TEMPLATES = [
