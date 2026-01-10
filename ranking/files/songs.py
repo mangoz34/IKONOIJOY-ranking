@@ -157,6 +157,9 @@ peachteapeachpie = song.Song('ピーチティーとピーチパイ', '833EAafCHs
 dadadadate = song.Song('だだだ、だって。', 'Fuojikxc-bM', 2)
 koiwoshiteru = song.Song('今、恋をしている', 'XS60uqv1xwk', 2)
 tsukiman = song.Song('いま、月は満ちる', 'GA5XUV6LK2Y', 2)
+bluehawaii = song.Song('ブルーハワイレモン', 'cBtqEehEKuQ', 2)
+sangakatsu = song.Song('♡3ヶ月♡', 'pPONF16ATGE', 2)
+zeroonetwozero = song.Song('0120お助け屋さん', 'kXyvId1iIPI', 2)
 
 # IKONOI
 tsugiai = song.Song("次に会えた時 何を話そうかな", 'aC4CdVDFzB4', 0)
@@ -191,7 +194,7 @@ notequalme_song = [
 nearlyequaljoy_song = [
     nearlyequaljoy, warattefuragiru, lonelylion, sweetsixteen, kyomokimi, oosorabyutto, sonosaki,
     kittoaoi, mumoujinn, gymdisco, yumemiruidol, nevergiveup, hatsukoiciderella, peachteapeachpie,
-    dadadadate, koiwoshiteru, tsukiman
+    dadadadate, koiwoshiteru, tsukiman, bluehawaii, sangakatsu, zeroonetwozero
 ]
 
 ikonoi_song = [
@@ -234,7 +237,7 @@ ikonoijoy_song = [
     lonelylion, sweetsixteen, kyomokimi, oosorabyutto, sonosaki, kittoaoi, mumoujinn, gymdisco,
     yumemiruidol, nevergiveup, hatsukoiciderella, peachteapeachpie, dadadadate, tsugiai, tripledate, 
     koiwoshiteru, tsukiman, kimiwomikaketa, naishoubanashi, haitatekifighter, kyunkawajinsei, hanbunchirstmas,
-    queens, mesoforte, lovesongosowareru
+    queens, mesoforte, lovesongosowareru, bluehawaii, sangakatsu, zeroonetwozero
 ]
 
 ikojoy_song = [
@@ -249,7 +252,7 @@ ikojoy_song = [
     hanamichi, hanadayori, takaramonogreen, nearlyequaljoy, warattefuragiru,lonelylion, sweetsixteen,
     kyomokimi, oosorabyutto, sonosaki, kittoaoi, mumoujinn, gymdisco, yumemiruidol, nevergiveup,
     hatsukoiciderella, peachteapeachpie, dadadadate, tripledate, koiwoshiteru, tsukiman, naishoubanashi,
-    queens, mesoforte, lovesongosowareru
+    queens, mesoforte, lovesongosowareru, bluehawaii, sangakatsu, zeroonetwozero
 ]
 
 noijoy_song = [
@@ -263,15 +266,15 @@ noijoy_song = [
     gomennemajide, lovesong, mobunoterera, kamisama, caferakuen, nearlyequaljoy, warattefuragiru,
     lonelylion, sweetsixteen, kyomokimi, oosorabyutto, sonosaki, kittoaoi, mumoujinn, gymdisco,
     yumemiruidol, nevergiveup, hatsukoiciderella, peachteapeachpie, dadadadate, kimiwomikaketa, tripledate,
-    koiwoshiteru, tsukiman, haitatekifighter, kyunkawajinsei, hanbunchirstmas]
+    koiwoshiteru, tsukiman, haitatekifighter, kyunkawajinsei, hanbunchirstmas, bluehawaii, sangakatsu, zeroonetwozero]
 
 equal_total = 77
 not_equal_me_total = 56
-nearly_equal_joy_total = 17
+nearly_equal_joy_total = 20
 ikonoi_total = 133
-ikonoijoy_total = 150
-ikojoy_total = 94
-noijoy_total = 73
+ikonoijoy_total = 153
+ikojoy_total = 97
+noijoy_total = 76
 
 """
 song_list definition:
