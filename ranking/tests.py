@@ -11,9 +11,15 @@ from .files.songs import slist
 from .function.ranking import SongRanker
 from .function.song import Song
 from .models import UserChoice
+from .views import ranking_card_limit
 
 
 class RankerTests(SimpleTestCase):
+    def test_ranking_card_limits_match_deployment(self):
+        self.assertEqual(ranking_card_limit(56), 12)
+        self.assertEqual(ranking_card_limit(65), 12)
+        self.assertEqual(ranking_card_limit(66), 10)
+
     def test_every_catalog_finishes_with_each_song_in_order(self):
         for catalog in slist:
             with self.subTest(size=len(catalog)):
