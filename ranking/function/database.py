@@ -8,14 +8,19 @@ from django.db.models import Count
 from ranking.models import UserChoice
 
 
-def record_user_choice(session_id, oshi, song_list):
-    return UserChoice.objects.create(
-        session_id=session_id,
-        love=oshi[0],
-        me=oshi[1],
-        joy=oshi[2],
-        song=json.dumps(song_list, ensure_ascii=False),
+def record_user_choice(session_id, oshi, names, full_ranking):
+    choice, _ = UserChoice.objects.get_or_create(
+        submission_key=session_id,
+        defaults={
+            "session_id": session_id,
+            "love": oshi[0],
+            "me": oshi[1],
+            "joy": oshi[2],
+            "song": json.dumps(names, ensure_ascii=False),
+            "full_song": full_ranking,
+        },
     )
+    return json.loads(choice.song), choice.full_song
 
 
 def get_oshi_statistics():

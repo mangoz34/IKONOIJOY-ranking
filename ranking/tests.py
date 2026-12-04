@@ -161,6 +161,21 @@ class WorkflowTests(TestCase):
             self.assertContains(self.client.get(reverse("full_list")), "Second")
             self.assertEqual(UserChoice.objects.count(), 1)
 
+    def test_completion_retry_keeps_the_first_saved_submission(self):
+        from .function.database import record_user_choice
+
+        favorites = ["", "", ""]
+        first = record_user_choice(
+            "repeat-session", favorites, ["First"], ["First", "Second"]
+        )
+        retry = record_user_choice(
+            "repeat-session", favorites, ["Changed"], ["Changed"]
+        )
+        self.assertEqual(first, retry)
+        self.assertEqual(
+            UserChoice.objects.filter(session_id="repeat-session").count(), 1
+        )
+
     def test_statistics_handles_legacy_song_values(self):
         UserChoice.objects.create(session_id="legacy-a", song='["song", null, []]')
         UserChoice.objects.create(session_id="legacy-b", song="not JSON")

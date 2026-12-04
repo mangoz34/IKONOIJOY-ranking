@@ -64,6 +64,14 @@ def pair_context(ranker, catalog):
 
 
 def save_result(request, names, full_ranking):
+    if request.session.session_key is None:
+        request.session.create()
+    names, full_ranking = database.record_user_choice(
+        request.session.session_key,
+        request.session.get("oshi", ["", "", ""]),
+        names,
+        full_ranking,
+    )
     request.session.update(
         {
             "sorted_songs": names,
@@ -73,11 +81,6 @@ def save_result(request, names, full_ranking):
     )
     request.session.pop("ranker", None)
     request.session.pop("access", None)
-    if request.session.session_key is None:
-        request.session.create()
-    database.record_user_choice(
-        request.session.session_key, request.session.get("oshi", ["", "", ""]), names
-    )
 
 
 @never_cache
