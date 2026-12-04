@@ -4,8 +4,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>#私のイコノイジョイベスト選手権</title>
-        {% load static %}
-        <link REL="SHORTCUT ICON" HREF="{% static "images/favicon.png" %}">
+        {% load site_assets %}
+        {% optional_static 'images/favicon.png' as favicon_url %}
+        {% if favicon_url %}<link rel="icon" href="{{ favicon_url }}">{% endif %}
         <style>
             * {
                 margin: 0;
@@ -531,10 +532,10 @@
                    =
                 -->
 
-        {% load static %}
+        {% load site_assets %}
         <div class="top-bar">
             <div class="menu-button">
-                <img src="{% static 'images/ikonoijoy_logo.png' %}" alt="menu" oncontextmenu="return false">
+                {% include "includes/site_logo.html" with label="menu" fallback="☰" %}
             </div>
             <h1 class="top-header">#私のイコノイジョイベスト選手権</h1>
         </div>
@@ -555,20 +556,20 @@
             <div class="card-container">
                 <a href="https://youtu.be/F3P8vcZkIh4" target="_blank" class="card love-card">
                     <div class="content-area">
-                        <img src="{% static 'images/love_logo_word2.png' %}" alt="Love" class="card-image"
-                        oncontextmenu="return false"/>
+                        {% optional_static 'images/love_logo_word2.png' as card_url %}
+                        {% if card_url %}<img src="{{ card_url }}" alt="=LOVE" class="card-image">{% else %}<strong style="font-size: clamp(1.4rem, 7vw, 4rem); color: #2e2429">=LOVE</strong>{% endif %}
                     </div>
                 </a>
                 <a href="https://youtu.be/PlYXXoMPWjs" target="_blank" class="card me-card">
                     <div class="content-area">
-                        <img src="{% static 'images/me_logo_word.png' %}" alt="Me" class="card-image"
-                        oncontextmenu="return false"/>
+                        {% optional_static 'images/me_logo_word.png' as card_url %}
+                        {% if card_url %}<img src="{{ card_url }}" alt="≠ME" class="card-image">{% else %}<strong style="font-size: clamp(1.4rem, 7vw, 4rem); color: #2e2429">≠ME</strong>{% endif %}
                     </div>
                 </a>
                 <a href="https://youtu.be/Vgwuc0C9UoQ" target="_blank" class="card joy-card">
                     <div class="content-area">
-                        <img src="{% static 'images/joy_logo_word.png' %}" alt="JOY" class="card-image"
-                             oncontextmenu="return false"/>
+                        {% optional_static 'images/joy_logo_word.png' as card_url %}
+                        {% if card_url %}<img src="{{ card_url }}" alt="≒JOY" class="card-image">{% else %}<strong style="font-size: clamp(1.4rem, 7vw, 4rem); color: #2e2429">≒JOY</strong>{% endif %}
                     </div>
                 </a>
             </div>
@@ -577,7 +578,7 @@
         <div id="startModal" class="modal">
             <div class="modal-content">
                 <div class="close">
-                    <img src="{% static 'images/ikonoijoy_logo.png' %}" alt="close">
+                    {% include "includes/site_logo.html" with label="close" fallback="×" %}
                 </div>
                 <div class="modal-text" data-ja="ソングセット" data-zh="歌曲清單">歌曲清單</div>
                 <form id="songForm" method="POST" action="{% url 'start_ranking' %}">
@@ -662,7 +663,7 @@
         <div id="makeModal" class="modal">
             <div class="modal-content">
                 <div class="close">
-                    <img src="{% static 'images/ikonoijoy_logo.png' %}" alt="close">
+                    {% include "includes/site_logo.html" with label="close" fallback="×" %}
                 </div>
                 <div class="modal-text" data-ja="背景" data-zh="背景">背景</div>
                 <form id="makeForm" method="POST" action="{% url 'make_bookmark' %}">
@@ -745,7 +746,7 @@
         <div id="linkModal" class="modal">
             <div class="modal-content">
                 <div class="close">
-                    <img src="{% static 'images/ikonoijoy_logo.png' %}" alt="close">
+                    {% include "includes/site_logo.html" with label="close" fallback="×" %}
                 </div>
                     <div class="modal-text" data-ja="サイトリンク" data-zh="相關連結">相關連結</div>
                     <div class="link-grid">
@@ -853,10 +854,7 @@
             // 添加表單提交的處理
             const songForm = document.getElementById('songForm');
 
-            songForm.addEventListener('submit', async function(e) {
-                // 阻止默認提交行為
-                e.preventDefault();
-
+            songForm.addEventListener('submit', function(e) {
                 // 獲取所有勾選的組合
                 const checkedGroups = Array.from(document.querySelectorAll('input[name="groups"]:checked'));
                 const groupsValue = checkedGroups.reduce((sum, checkbox) => sum + parseInt(checkbox.value), 0);
@@ -874,88 +872,12 @@
                         checkboxGroup.classList.remove('shake');
                     }, 400);
 
-                    e.stopPropagation();
+                    e.preventDefault();
                     return;
                 }
 
                 document.getElementById('list_ref').value = groupsValue;
-
-                // 獲取 CSRF 令牌
-                const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
-
-                const formData = new FormData(songForm);
-
-                // 發送 AJAX 請求
-                fetch(songForm.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'X-CSRFToken': csrftoken,
-                        'X-Requested-With': 'XMLHttpRequest'
-                    },
-                    credentials: 'same-origin'
-                })
-                    .then(response => {
-                        if (response.ok) {
-                            if (response.redirected) {
-                                window.location.href = response.url;
-                                return;
-                            } else {
-                                // 處理非重定向回應
-                                return response.text().then(text => {
-                                    console.log('回應內容:', text);
-                                });
-                            }
-                        }
-                        else {
-                            console.error('請求失敗3:', response.status, response.statusText);
-                        }
-                    })
-                    .catch(error => {
-                        console.error('錯誤4:', error);
-                    });
-            })
-
-            const makeForm = document.getElementById('makeForm');
-
-            makeForm.addEventListener('submit', async function(e) {
-                // 獲取 CSRF 令牌
-                const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
-
-                const formData = new FormData(makeForm);
-
-                // 發送 AJAX 請求
-                fetch(makeForm.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'X-CSRFToken': csrftoken,
-                        'X-Requested-With': 'XMLHttpRequest'
-                    },
-                    credentials: 'same-origin'
-                })
-                    .then(response => {
-                        if (response.ok) {
-                            if (response.redirected) {
-                                // 重定向到新的 URL
-                                window.location.href = response.url;
-                                return;
-                            } else {
-                                // 處理非重定向回應
-                                return response.text().then(text => {
-                                    console.log('回應內容:', text);
-                                    // 這裡可以處理回應，例如更新頁面內容
-                                });
-                            }
-                        }
-                        else {
-                            console.error('請求失敗1:', response.status, response.statusText);
-                        }
-                    })
-                    .catch(error => {
-                        console.error('錯誤2:', error);
-                    });
-            })
+            });
 
             document.addEventListener('click', function () {
                 // 取得checkbox相關元素

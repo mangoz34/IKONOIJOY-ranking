@@ -5,8 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="referrer" content="strict-origin-when-cross-origin" />
         <title>#私のイコノイジョイベスト選手権</title>
-        {% load static %}
-        <link REL="SHORTCUT ICON" HREF="{% static "images/favicon.png" %}">
+        {% load site_assets %}
+        {% optional_static 'images/favicon.png' as favicon_url %}
+        {% if favicon_url %}<link rel="icon" href="{{ favicon_url }}">{% endif %}
         <style>
         /* 基礎樣式 */
             body {
@@ -174,21 +175,21 @@
                 }
             }
         </style>
-        <script src="https://www.youtube.com/iframe_api"></script>
     </head>
     <body>
         <div class="top-bar">
             <div class="menu-button">
-                <img src="../ranking/files/src/ikonoijoy_logo.png" alt="menu">
+                {% include "includes/site_logo.html" with label="menu" fallback="☰" %}
             </div>
             <h1 class="top-header">#私のイコノイジョイベスト選手権</h1>
         </div>
 
+        <div hidden>{% csrf_token %}</div>
         <div class="content-container">
             <div class="main-content">
                 <!-- 左側播放器 -->
                 <div class="player-container first">
-                    <div class="song-info top-info" id="song1-button"></div>
+                    <button type="button" class="song-info top-info" id="song1-button" style="width: 100%; border: 0">{{ song1 }}</button>
                     <div class="player-section">
                         <div id="player1" class="player"></div>
                     </div>
@@ -196,7 +197,7 @@
 
                 <!-- 右側播放器 -->
                 <div class="player-container second">
-                    <div class="song-info bottom-info" id="song2-button"></div>
+                    <button type="button" class="song-info bottom-info" id="song2-button" style="width: 100%; border: 0">{{ song2 }}</button>
                     <div class="player-section">
                         <div id="player2" class="player"></div>
                     </div>
@@ -205,142 +206,76 @@
         </div>
 
         <script>
-            /// 初始化YouTube播放器
-            let player1, player2;
-            let initialDataLoaded = false;
-            let isDirecting = false;
+            const buttons = [document.getElementById("song1-button"), document.getElementById("song2-button")];
+            const colors = ["#FFABBD", "#BEE7E5", "#F5E9A8"];
+            const playerVars = { autoplay: 0, controls: 1, rel: 0, playsinline: 1, origin: window.location.origin };
+            const videos = ["{{ song1_youtube_id|escapejs }}", "{{ song2_youtube_id|escapejs }}"];
+            const players = [];
+            let comparison = {{ comparison }};
+            let submitting = false;
 
             function onYouTubeIframeAPIReady() {
-                // 初始化第一個播放器
-                player1 = new YT.Player('player1', {
-                    height: '100%',
-                    width: '100%',
-                    videoId: '{{ song1_youtube_id }}',
-                    playerVars: {
-                        'autoplay': 0,
-                        'controls': 1,
-                        'rel': 0,
-                        'mute': 0,
-                        'playsinline': 1,
-                        'origin': window.location.origin
-                    }
+                videos.forEach((videoId, index) => {
+                    players[index] = new YT.Player("player" + (index + 1), {
+                        width: "100%", height: "100%", videoId, playerVars
+                    });
                 });
-
-                // 初始化第二個播放器
-                player2 = new YT.Player('player2', {
-                    height: '100%',
-                    width: '100%',
-                    videoId: '{{ song2_youtube_id }}',
-                    playerVars: {
-                        'autoplay': 0,
-                        'controls': 1,
-                        'rel': 0,
-                        'mute': 0,
-                        'playsinline': 1,
-                        'origin': window.location.origin
-                    }
-                });
-
-                // 設置初始按鈕文字
-                document.getElementById('song1-button').textContent = '{{ song1|default:"Loading..." }}';
-                document.getElementById('song2-button').textContent = '{{ song2|default:"Loading..." }}';
-
-                // 設置初始顏色
-                const song1Color = '{{ song1_color|default:"0" }}';
-                const song2Color = '{{ song2_color|default:"0" }}';
-                document.querySelector('.top-info').style.backgroundColor = getColorFromCode(song1Color);
-                document.querySelector('.bottom-info').style.backgroundColor = getColorFromCode(song2Color);
             }
 
-            // 獲取顏色的函數 - 保持不變
-            function getColorFromCode(code) {
-                switch(parseInt(code)) {
-                    case 0:
-                        return "#FFABBD"; // 粉紅色
-                    case 1:
-                        return "#BEE7E5"; // 藍色
-                    case 2:
-                        return "#F5E9A8"; // 黃色
-                    default:
-                        return "#FFABBD"; // 默認為粉紅色
+            function tint(button, code) {
+                button.style.backgroundColor = colors[code] || colors[0];
+            }
+
+            async function chooseSong(choice) {
+                if (submitting) return;
+                submitting = true;
+                buttons.forEach(button => button.disabled = true);
+                let navigating = false;
+                try {
+                    const response = await fetch("{% url 'choose_song' %}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value
+                        },
+                        body: JSON.stringify({ choice, comparison })
+                    });
+                    if (response.status === 409) {
+                        navigating = true;
+                        window.location.reload();
+                        return;
+                    }
+                    if (!response.ok) throw new Error("Could not save the comparison");
+                    const pair = await response.json();
+                    if (pair.finished) {
+                        navigating = true;
+                        window.location.href = "{% url 'result' %}";
+                        return;
+                    }
+                    comparison = pair.comparison;
+                    buttons.forEach((button, index) => {
+                        const key = "song" + (index + 1);
+                        button.textContent = pair[key];
+                        tint(button, pair[key + "_color"]);
+                        videos[index] = pair[key + "_youtube_id"];
+                        if (players[index]?.cueVideoById) players[index].cueVideoById(videos[index]);
+                    });
+                } catch (error) {
+                    console.error(error);
+                    alert("發生錯誤，請重試");
+                } finally {
+                    if (!navigating) {
+                        submitting = false;
+                        buttons.forEach(button => button.disabled = false);
+                    }
                 }
             }
 
-            function getCookie(name) {
-                let cookieValue = null;
-                if (document.cookie && document.cookie !== "") {
-                    const cookies = document.cookie.split(";");
-                    for (let i = 0; i < cookies.length; i++) {
-                        const cookie = cookies[i].trim();
-                        if (cookie.startsWith(name + "=")) {
-                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                            break;
-                        }
-                    }
-                }
-                return cookieValue;
-            }
-
-            // 修改選擇歌曲的函數
-            function chooseSong(choice) {
-                if(isDirecting) {
-                    return
-                }
-                fetch("/choose_song", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "X-CSRFToken": getCookie("csrftoken")
-                    },
-                    body: JSON.stringify({ choice: choice })
-                })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('No response');
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    if (data.finished) {
-                        isDirecting = true;
-                        window.location.href = "/result";
-                    } else {
-                        // 更新兩首歌的名稱和顏色
-                        document.getElementById("song1-button").textContent = data.song1;
-                        document.getElementById("song2-button").textContent = data.song2;
-
-                        // 安全地調用播放器函數
-                        if (player1 && typeof player1.cueVideoById === 'function') {
-                            player1.cueVideoById(data.song1_youtube_id);
-                        }
-
-                        if (player2 && typeof player2.cueVideoById === 'function') {
-                            player2.cueVideoById(data.song2_youtube_id);
-                        }
-
-                        // 更新顏色
-                        document.querySelector('.top-info').style.backgroundColor = getColorFromCode(data.song1_color);
-                        document.querySelector('.bottom-info').style.backgroundColor = getColorFromCode(data.song2_color);
-                    }
-                })
-                .catch(error => {
-                    console.error("Error:", error);
-                    alert("發生錯誤");
-                    window.location.href = "/";
-                });
-            }
-
-            // 確保DOM完全加載後才設置事件監聽器
-            document.addEventListener('DOMContentLoaded', function() {
-                document.getElementById('song1-button').addEventListener('click', function() {
-                    chooseSong(true);
-                });
-
-                document.getElementById('song2-button').addEventListener('click', function() {
-                    chooseSong(false);
-                });
-            });
-
+            tint(buttons[0], "{{ song1_color|escapejs }}");
+            tint(buttons[1], "{{ song2_color|escapejs }}");
+            buttons[0].addEventListener("click", () => chooseSong(true));
+            buttons[1].addEventListener("click", () => chooseSong(false));
         </script>
+        <script async src="https://www.youtube.com/iframe_api"></script>
     </body>
 </html>

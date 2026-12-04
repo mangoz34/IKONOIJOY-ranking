@@ -4,8 +4,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="referrer" content="strict-origin-when-cross-origin" />
-        {% load static %}
-        <link REL="SHORTCUT ICON" HREF="{% static "images/favicon.png" %}">
+        {% load site_assets %}
+        {% optional_static 'images/favicon.png' as favicon_url %}
+        {% if favicon_url %}<link rel="icon" href="{{ favicon_url }}">{% endif %}
         <title>#私のイコノイジョイベスト選手権</title>
         <style>
             body {
@@ -275,14 +276,13 @@
                 }
             }
         </style>
-        <script src="https://www.youtube.com/iframe_api"></script>
         {% csrf_token %}
     </head>
     <body>
         {% csrf_token %}
         <div class="top-bar">
             <div class="menu-button">
-                <img src="{% static 'images/ikonoijoy_logo.png' %}" alt="menu">
+                {% include "includes/site_logo.html" with label="menu" fallback="☰" %}
             </div>
             <h1 class="top-header">#私のイコノイジョイベスト選手権</h1>
         </div>
@@ -316,13 +316,13 @@
 
         <script>
             let player;
-            let songOptions = [];
+            let submitting = false;
             let selectedSongName = null;
             let currentSelection = {{ current_selection }};
             const totalSelections = {{ total_selections }};
             const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
 
-            const initialSongs = JSON.parse('{{ song_json|escapejs }}');
+            const songOptions = JSON.parse('{{ song_json|escapejs }}');
 
             function onYouTubeIframeAPIReady() {
                 player = new YT.Player('player', {
@@ -337,11 +337,15 @@
                         'origin': window.location.origin
                     }
                 });
-                songOptions = initialSongs;
             }
 
             function saveSelection(songName) {
-                fetch('/bookmark', {
+                if (submitting) return;
+                submitting = true;
+                const button = document.getElementById('next-button');
+                button.disabled = true;
+                let navigating = false;
+                fetch("{% url 'bookmark' %}", {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -355,6 +359,7 @@
                 .then(response => response.json())
                 .then(data => {
                     if (data.status === 'complete') {
+                        navigating = true;
                         window.location.href = data.redirect_url;
                     } else if (data.status === 'success') {
                         alert(data.message);
@@ -367,6 +372,12 @@
                 .catch(error => {
                     console.error('Error:', error);
                     alert('發生錯誤，請重試');
+                })
+                .finally(() => {
+                    if (!navigating) {
+                        submitting = false;
+                        button.disabled = !selectedSongName;
+                    }
                 });
             }
 
@@ -454,5 +465,6 @@
 
             });
         </script>
+        <script async src="https://www.youtube.com/iframe_api"></script>
     </body>
 </html>
