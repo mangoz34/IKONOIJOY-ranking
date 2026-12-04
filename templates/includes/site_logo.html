@@ -1,0 +1,7 @@
+{% load site_assets %}
+{% optional_static 'images/ikonoijoy_logo.png' as logo_url %}
+{% if logo_url %}
+    <img src="{{ logo_url }}" alt="{{ label }}">
+{% else %}
+    <span>{{ fallback }}</span>
+{% endif %}
