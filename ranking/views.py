@@ -53,6 +53,10 @@ def read_json(request):
     return payload if isinstance(payload, dict) else {}
 
 
+def ranking_card_limit(song_count):
+    return 10 if song_count > 65 else 12
+
+
 def pair_context(ranker, catalog):
     context = {"finished": False, "comparison": ranker.step}
     for position, index in enumerate(ranker.get_current_pair(), start=1):
@@ -167,7 +171,7 @@ def choose_song(request):
         )
     if ranker.choose(choice):
         names = [catalog[index].name for index in ranker.result]
-        save_result(request, names[: 10 if len(catalog) > 55 else 12], names)
+        save_result(request, names[:ranking_card_limit(len(catalog))], names)
         return JsonResponse({"finished": True})
 
     request.session["ranker"] = ranker.to_dict()
